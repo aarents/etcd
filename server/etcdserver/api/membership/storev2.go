@@ -138,8 +138,8 @@ func mustSaveMemberToStore(lg *zap.Logger, s v2store.Store, m *Member) {
 
 func mustDeleteMemberFromStore(lg *zap.Logger, s v2store.Store, id types.ID) {
 	if _, err := s.Delete(MemberStoreKey(id), true, true); err != nil {
-		lg.Panic(
-			"failed to delete member from store",
+		lg.Warn(
+			"failed to delete member from store alex",
 			zap.String("path", MemberStoreKey(id)),
 			zap.Error(err),
 		)
